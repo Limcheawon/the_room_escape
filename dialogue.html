@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>INTRO</title>
+  <link rel="icon" type="image/jpeg" href="./favicon.jpg">
+  <link rel="shortcut icon" href="./favicon.jpg">
+
+  <style>
+
+    @font-face {
+        font-family: 'ThinRounded';
+        src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2511-1@1.0/ThinDungGeunMo.woff2') format('woff2');
+        font-weight: normal;
+        font-display: swap;
+    }
+    @font-face {
+      font-family: "W95FA";
+      src: url("./W95FA.otf") format("opentype");
+      font-weight: normal;
+      font-display: swap;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      background: black;
+    }
+
+    body {
+      font-family: "ThinRounded", sans-serif;
+      font-weight: normal;
+      color: white;
+      position: relative;
+      cursor: auto;
+      overflow-x: hidden;
+    }
+
+    .page {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      padding: 120px 0 180px 0;
+    }
+
+    .bg-bottle {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 500px;
+      transform: translate(-50%, -50%) rotate(15deg);
+      transform-style: preserve-3d;
+      animation: bottleSpin 8s linear infinite;
+      opacity: 0.45;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .dialogue-wrap {
+      width: 90%;
+      max-width: 980px;
+      position: relative;
+      z-index: 2;
+      padding-bottom: 120px;
+    }
+
+    .line {
+      font-size: 24px;
+      line-height: 1.9;
+      min-height: 1.9em;
+      white-space: pre-wrap;
+    }
+
+    .dots {
+      letter-spacing: 6px;
+    }
+
+    .enter-link {
+      display: inline-block;
+      margin-top: 24px;
+      color: white;
+      text-decoration: none;
+      font-size: 28px;
+      letter-spacing: 2px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      font-family: "W95FA", sans-serif;
+    }
+
+    .enter-link.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .flashlight {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 2000px rgba(0, 0, 0, 0.72);
+      filter: blur(25px);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .skip-text {
+      position: fixed;
+      right: 30px;
+      bottom: 30px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: white;
+      font-family: 'ThinRounded', sans-serif;
+      font-size: 28px;
+      letter-spacing: 2px;
+      cursor: pointer;
+      z-index: 5;
+      animation: blink 1s infinite;
+    }
+
+    .enter-link.fast-blink {
+      animation: blink 0.2s infinite;
+    }
+
+    @media (max-width: 900px) {
+      .line {
+        font-size: 20px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .line {
+        font-size: 16px;
+        line-height: 1.8;
+      }
+
+      .enter-link {
+        font-size: 20px;
+      }
+    }
+
+    @keyframes blink {
+      0%   { opacity: 1; }
+      50%  { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes bottleSpin {
+      0% {
+        transform: translate(-50%, -50%) rotate(15deg) rotateY(0deg);
+      }
+      100% {
+        transform: translate(-50%, -50%) rotate(15deg) rotateY(360deg);
+      }
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.05) 0px,
+        rgba(255, 255, 255, 0.05) 1px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0) 4px
+      );
+      pointer-events: none;
+      z-index: 4;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="page">
+    <img src="./melatonin bottle.png" class="bg-bottle" alt="">
+    <div class="dialogue-wrap" id="dialogueWrap"></div>
+    <div class="flashlight" id="flashlight"></div>
+    <button class="skip-text" id="skipText">SKIP</button>
+  </div>
+
+  <script>
+    var lines = [
+      "당신은... 대학생이다.",
+      "인생은 과제와 알바의 반복.",
+      "거듭 밤샘에 시달리다 보니 수면 패턴이 망가져 제대로 잠을 이루지 못한다.",
+      "졸면 이상한 꿈을 꾸고, 금방 깨는 등 잠드는 게 힘들어졌다.",
+      "고민하던 중, 수면제를 찾기로 했다.",
+      ".",
+      ".",
+      "새벽 네 시.",
+      "기숙사 창문에는 검은 밤이 붙어 있고,",
+      "노트북 화면에는 과제를 제출했다는 확인 알림이 떠 있다.",
+      "몹시 피곤한데도 도무지 눈이 감기지 않았다.",
+      "맞다, 그게 있었지! 나는 멜라토닌 젤리 병을 집어 든다.",
+      ".",
+      ".",
+      "내용물을 한 움큼 집어 삼키고 침대에 눕는다.",
+      "몸은 점점 가라앉는다.",
+      ".",
+      ".",
+      "."
+    ];
+
+    var wrap = document.getElementById("dialogueWrap");
+    var flashlight = document.getElementById("flashlight");
+    var skipText = document.getElementById("skipText");
+    var typingTimer;
+    var nextLineTimer;
+    var typingStopped = false;
+
+    function moveFlashlight(e) {
+      if (flashlight) {
+        flashlight.style.left = e.clientX + "px";
+        flashlight.style.top = e.clientY + "px";
+      }
+    }
+
+    document.addEventListener("mousemove", moveFlashlight);
+
+    function typeLine(text, element, speed, done) {
+      var i = 0;
+
+      function typing() {
+        if (typingStopped) {
+          return;
+        }
+
+        if (i < text.length) {
+          element.textContent += text.charAt(i);
+          i++;
+          typingTimer = setTimeout(typing, speed);
+        } else {
+          done();
+        }
+      }
+
+      typing();
+    }
+
+    function showLines(index) {
+      if (typingStopped) {
+        return;
+      }
+
+      if (index >= lines.length) {
+        showEnter(false);
+        return;
+      }
+
+      var p = document.createElement("p");
+      p.className = "line";
+
+      if (lines[index] === ".") {
+        p.className = "line dots";
+      }
+
+      wrap.appendChild(p);
+
+      typeLine(lines[index], p, 45, function () {
+        nextLineTimer = setTimeout(function () {
+          showLines(index + 1);
+        }, 350);
+      });
+    }
+
+    function showEnter(fast) {
+      if (document.querySelector(".enter-link")) {
+        return;
+      }
+
+      var enter = document.createElement("a");
+      enter.className = "enter-link show";
+      enter.href = "./content.html";
+      enter.textContent = ">>ENTER<<";
+
+      if (fast) {
+        enter.classList.add("fast-blink");
+      }
+
+      wrap.appendChild(enter);
+    }
+
+    function showAllLines() {
+      typingStopped = true;
+
+      clearTimeout(typingTimer);
+      clearTimeout(nextLineTimer);
+
+      wrap.innerHTML = "";
+
+      for (var i = 0; i < lines.length; i++) {
+        var p = document.createElement("p");
+        p.className = "line";
+
+        if (lines[i] === ".") {
+          p.className = "line dots";
+        }
+
+        p.textContent = lines[i];
+        wrap.appendChild(p);
+      }
+
+      showEnter(true);
+    }
+
+    if (skipText) {
+      skipText.addEventListener("click", function () {
+        showAllLines();
+      });
+    }
+
+    showLines(0);
+  </script>
+</body>
+</html>

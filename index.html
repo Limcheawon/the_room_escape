@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>THE ROOM</title>
+  <link rel="icon" type="image/jpeg" href="./favicon.jpg">
+  <link rel="shortcut icon" href="./favicon.jpg">
+  <style>
+      @font-face {
+      font-family: "W95FA";
+      src: url("./W95FA.otf") format("truetype");
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: black;
+    }
+
+    body {
+      font-family: "W95FA", sans-serif;
+      color: white;
+      position: relative;
+    }
+
+    .intro-link {
+      display: block;
+      width: 100%;
+      height: 100vh;
+      position: relative;
+      color: white;
+      text-decoration: none;
+      background: black;
+      overflow: hidden;
+    }
+
+    .intro-link::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.05) 0px,
+        rgba(255, 255, 255, 0.05) 1px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0) 4px
+      );
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .intro-image {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 1920px;
+      height: 1080px;
+      transform: translate(5px, 3px);
+      object-fit: cover;
+      opacity: 0.55;
+      animation: bgShake 7.7s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    .flashlight {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 2000px rgba(0, 0, 0, 0.7);
+      filter: blur(20px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .glitch-wrap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    .glitch-bar {
+      position: absolute;
+      width: 200px;
+      height: 35px;
+      background: rgba(255,255,255,0.18);
+      opacity: 0;
+      overflow: hidden;
+    }
+
+    .glitch-bar::before,
+    .glitch-bar::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .glitch-bar::before {
+      left: -4px;
+      background: rgba(255, 0, 60, 0.45);
+    }
+
+    .glitch-bar::after {
+      left: 4px;
+      background: rgba(0, 120, 255, 0.45);
+    }
+
+    .glitch-bar.one {
+      top: 22%;
+      left: 18%;
+      animation: glitchOne 1.8s infinite;
+    }
+
+    .glitch-bar.two {
+      top: 38%;
+      left: 64%;
+      animation: glitchTwo 3.2s infinite;
+    }
+
+    .glitch-bar.three {
+      top: 61%;
+      left: 34%;
+      animation: glitchThree 2.4s infinite;
+    }
+
+    .glitch-bar.four {
+      top: 74%;
+      left: 70%;
+      animation: glitchFour 4.1s infinite;
+    }
+
+    .title-wrap {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 94%;
+      max-width: 1400px;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .title {
+      margin: 0;
+      font-size: 180px;
+      line-height: 0.9;
+      letter-spacing: -6px;
+      font-weight: bold;
+      opacity: 0.9;
+    }
+
+    .intro-text {
+      margin-top: 30px;
+      font-size: 16px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.8);
+      animation: blink 1s infinite;
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .intro-text:hover {
+      animation-duration: 0.2s;
+    }
+
+    @media (max-width: 900px) {
+      .title {
+        font-size: 120px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .title {
+        font-size: 80px;
+      }
+
+      .intro-text {
+        font-size: 13px;
+      }
+    }
+
+    @keyframes bgShake {
+      0%   { transform: translateX(-50%) translate(0px, 0px) scale(1.02); }
+      8%   { transform: translateX(-50%) translate(-4px, 2px) scale(1.025); }
+      17%  { transform: translateX(-50%) translate(3px, -2px) scale(1.02); }
+      26%  { transform: translateX(-50%) translate(-2px, 3px) scale(1.03); }
+      39%  { transform: translateX(-50%) translate(5px, -1px) scale(1.025); }
+      51%  { transform: translateX(-50%) translate(-3px, -4px) scale(1.02); }
+      63%  { transform: translateX(-50%) translate(2px, 4px) scale(1.03); }
+      74%  { transform: translateX(-50%) translate(-5px, 1px) scale(1.025); }
+      86%  { transform: translateX(-50%) translate(4px, -3px) scale(1.02); }
+      100% { transform: translateX(-50%) translate(0px, 0px) scale(1.02); }
+    }
+
+    @keyframes glitchOne {
+      0%, 82%, 100% { opacity: 0; transform: translateX(0px); }
+      83% { opacity: 1; transform: translateX(0px); }
+      84% { opacity: 0.8; transform: translateX(12px); }
+      85% { opacity: 0.5; transform: translateX(-10px); }
+      86% { opacity: 0; transform: translateX(6px); }
+    }
+
+    @keyframes glitchTwo {
+      0%, 58%, 100% { opacity: 0; }
+      59% { opacity: 0.9; transform: translateY(0px); }
+      60% { opacity: 0.5; transform: translateY(-10px); }
+      61% { opacity: 0; transform: translateY(6px); }
+    }
+
+    @keyframes glitchThree {
+      0%, 71%, 100% { opacity: 0; }
+      72% { opacity: 0.8; transform: translateX(0px); }
+      73% { opacity: 0.4; transform: translateX(-10px); }
+      74% { opacity: 0; transform: translateX(7px); }
+    }
+
+    @keyframes glitchFour {
+      0%, 64%, 100% { opacity: 0; }
+      65% { opacity: 1; transform: translateY(0px); }
+      66% { opacity: 0.6; transform: translateY(8px); }
+      67% { opacity: 0; transform: translateY(-6px); }
+    }
+
+    @keyframes blink {
+      0%   { opacity: 1; }
+      50%  { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="intro-link">
+    <img src="./room-bg.jpg" class="intro-image" alt="">
+    <div class="flashlight" id="flashlight"></div>
+
+    <div class="glitch-wrap">
+      <span class="glitch-bar one"></span>
+      <span class="glitch-bar two"></span>
+      <span class="glitch-bar three"></span>
+      <span class="glitch-bar four"></span>
+    </div>
+    
+    <div class="title-wrap">
+      <h1 class="title" id="mainTitle"></h1>
+        <a href="./dialogue.html" class="intro-text" id="enterLink">>>CLICK TO ENTER<<</a>
+    </div>
+  </div>
+
+  <script>
+    var flashlight = document.getElementById("flashlight");
+
+    document.addEventListener("mousemove", function (e) {
+      if (flashlight) {
+        flashlight.style.left = e.clientX + "px";
+        flashlight.style.top = e.clientY + "px";
+      }
+    });
+
+    var mainTitle = document.getElementById("mainTitle");
+
+    function typeTitle() {
+      var parts = ["T", "H", "E", "<br>", "R", "O", "O", "M"];
+      var i = 0;
+
+      mainTitle.innerHTML = "";
+      mainTitle.classList.add("typing");
+
+      function typing() {
+        if (i < parts.length) {
+          mainTitle.innerHTML += parts[i];
+          i++;
+          setTimeout(typing, 90);
+        } else {
+          mainTitle.classList.remove("typing");
+        }
+      }
+
+      typing();
+    }
+
+    if (mainTitle) {
+      typeTitle();
+    }
+
+    var introLink = document.querySelector("#enterLink");
+    var introSound = document.getElementById("introSound");
+    var soundTimer;
+
+    if (introLink && introSound) {
+      introLink.addEventListener("click", function (e) {
+        e.preventDefault();
+
+        clearTimeout(soundTimer);
+        introSound.currentTime = 0;
+        introSound.play();
+
+        soundTimer = setTimeout(function () {
+          introSound.pause();
+          introSound.currentTime = 0;
+          window.location.href = "./dialogue.html";
+        }, 4000);
+      });
+    }
+
+  </script>
+  <audio id="introSound" src="./door.mp3" preload="auto"></audio>
+</body>
+</html>

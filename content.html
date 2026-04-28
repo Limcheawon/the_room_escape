@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESCAPE!</title>
+  <link rel="icon" type="image/jpeg" href="./favicon.jpg">
+  <link rel="shortcut icon" href="./favicon.jpg">
+
+  <style>
+    @font-face {
+      font-family: 'ThinRounded';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2511-1@1.0/ThinDungGeunMo.woff2') format('woff2');
+      font-weight: normal;
+      font-display: swap;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: black;
+      background-image: url("./vadimsbox.jpg");
+      background-repeat: no-repeat;
+      background-size: 100% auto;
+      background-position: top center;
+      color: white;
+      font-family: 'ThinRounded', sans-serif;
+      overflow-x: hidden;
+    }
+
+    body,
+    body *,
+    body *::before,
+    body *::after,
+    a,
+    button,
+    input,
+    textarea,
+    select,
+    option,
+    label,
+    summary {
+      cursor: none !important;
+    }
+
+    a {
+      color: white;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: 'ThinRounded', sans-serif;
+    }
+
+    .sticky-nav-wrap {
+      position: sticky;
+      top: 14px;
+      z-index: 100;
+      padding-top: 14px;
+      padding-bottom: 14px;
+      background: black;
+    }
+
+    .hero-nav {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .hero-nav a {
+      padding: 10px 20px;
+      font-size: 25px;
+      color: rgba(255,255,255,0.7);
+      text-transform: uppercase;
+    }
+
+    .hero-nav a:hover {
+      color: white;
+    }
+
+    .index-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px 120px 20px;
+    }
+
+    .index-wrap {
+      width: 90%;
+      max-width: 1100px;
+      text-align: center;
+    }
+
+    .index-title {
+      margin: 0 0 60px 0;
+      font-size: 28px;
+      font-weight: normal;
+      letter-spacing: 2px;
+      color: black;
+    }
+
+    .number-grid {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .number-card {
+      display: block;
+      width: 140px;
+      height: 140px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: black;
+      color: rgba(255,255,255,0.65);
+      transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .number-card:hover {
+      border-color: white;
+    }
+
+    .number-card.cleared {
+      background: rgba(0, 255, 80, 0.15);
+      border-color: #66ff99;
+      box-shadow: 0 0 20px rgba(0,255,80,0.95);
+    }
+
+    .section {
+      min-height: 100vh;
+      padding: 120px 20px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .section-wrap {
+      width: 90%;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-number {
+      margin: 0 0 20px 0;
+      font-size: 80px;
+      line-height: 1;
+      font-weight: normal;
+    }
+
+    .section-text {
+      font-size: 18px;
+      line-height: 1.9;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 32px;
+    }
+
+    .choice-group {
+      display: grid;
+      gap: 14px;
+      max-width: 520px;
+    }
+
+    .choice-btn {
+      padding: 18px 20px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: transparent;
+      color: white;
+      text-align: left;
+      font-size: 18px;
+    }
+
+    .choice-btn:hover {
+      border-color: white;
+    }
+
+    .choice-btn.wrong {
+      background: rgba(255, 0, 0, 0.2);
+      border-color: rgba(255, 80, 80, 0.8);
+      color: #ffb3b3;
+    }
+
+    .choice-btn.correct {
+      background: rgba(0, 255, 80, 0.12);
+      border-color: #66ff99;
+      color: #ccffdd;
+    }
+
+    #custom-cursor {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 200px;
+      height: 200px;
+      background-image: url("./cursor.png");
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      pointer-events: none;
+      z-index: 999999;
+      mix-blend-mode: screen;
+      opacity: 0.4;
+      transform: translate(-50%, -50%);
+    }
+
+    @media (max-width: 900px) {
+      .hero-nav {
+        gap: 18px;
+      }
+
+      .hero-nav a {
+        font-size: 18px;
+      }
+
+      .number-grid {
+        gap: 20px;
+      }
+
+      .number-card {
+        width: 110px;
+        height: 110px;
+      }
+
+      .section-number {
+        font-size: 56px;
+      }
+
+      .section-text,
+      .choice-btn {
+        font-size: 16px;
+      }
+    }
+
+    .footer {
+      background: black;
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .footer p {
+      margin: 0;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.05) 0px,
+        rgba(255, 255, 255, 0.05) 1px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0) 4px
+      );
+      pointer-events: none;
+      z-index: 101;
+    }
+
+      .ending {
+      min-height: 60vh;
+      padding: 120px 20px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .ending-link {
+      display: inline-block;
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      font-size: 28px;
+      pointer-events: none;
+    }
+
+    .ending-link.unlocked {
+      color: #66ff99;
+      pointer-events: auto;
+      text-shadow: 0 0 16px rgba(0,255,80,0.8);
+    }
+
+    .ghost-sticky-wrap {
+      position: sticky;
+      top: 120px;
+      z-index: 2;
+      height: 0;
+    }
+
+    .ghost-sticky {
+      display: block;
+      width: 260px;
+      margin-left: auto;
+      margin-right: 40px;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="custom-cursor"></div>
+
+  <div class="sticky-nav-wrap">
+    <nav class="hero-nav" aria-label="Section navigation">
+      <a href="#section1">1</a>
+      <a href="#section2">2</a>
+      <a href="#section3">3</a>
+      <a href="#section4">4</a>
+      <a href="#section5">5</a>
+    </nav>
+  </div>
+
+  <div class="ghost-sticky-wrap">
+    <img src="./ghost.png" class="ghost-sticky" alt="">
+  </div>
+
+  <section class="index-section">
+    <div class="index-wrap">
+      <h1 class="index-title">! 공포를 믿지 말 것 !<br>올바른 선택지를 고르면 나갈 수 있다.</h1>
+
+      <div class="number-grid">
+        <a href="#section1" class="number-card" id="card1" aria-label="section 1"></a>
+        <a href="#section2" class="number-card" id="card2" aria-label="section 2"></a>
+        <a href="#section3" class="number-card" id="card3" aria-label="section 3"></a>
+        <a href="#section4" class="number-card" id="card4" aria-label="section 4"></a>
+        <a href="#section5" class="number-card" id="card5" aria-label="section 5"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="section1">
+    <div class="section-wrap">
+      <h2 class="section-number">?</h2>
+      <p class="section-text">
+        눈을 뜨자, 천장은 높고 낯설었다.<br>
+        여기는 내 방이 아니야!<br>
+        벽지는 누렇고, 바닥에는 축축한 카펫이 깔려 있다.
+      </p>
+      <div class="choice-group">
+
+        <button class="choice-btn" data-card="card1" data-correct="true">여긴 어디지?</button>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="section2">
+    <div class="section-wrap">
+      <h2 class="section-number">✄</h2>
+      <p class="section-text">
+        갑자기 몸이 돌처럼 굳었다.<br>
+        옆에 누군가가 서 있는 기분이 든다.<br>
+        소리를 지르려고 해도, 몸이 움직이지 않는다.
+      </p>
+      <div class="choice-group">
+        <button class="choice-btn" data-card="card2" data-correct="false">귀신이다!</button>
+        <button class="choice-btn" data-card="card2" data-correct="false">수면제를 덜 먹었어.</button>
+        <button class="choice-btn" data-card="card2" data-correct="true">렘수면 상태에서 가위에 눌린 거야.</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="section3">
+    <div class="section-wrap">
+      <h2 class="section-number">⏱</h2>
+      <p class="section-text">
+        나는 다시 움직일 수 있게 되어 걸어갔다.<br>
+        그런데... 이젠 벽에 걸린 시계가 이상하다.<br>
+        숫자가 핑핑 돌아간다. 01:10, 02:47, 03:58...
+      </p>
+      <div class="choice-group">
+        <button class="choice-btn" data-card="card3" data-correct="false">시계를 부수자!</button>
+        <button class="choice-btn" data-card="card3" data-correct="true">만성 불면으로 인한 혼란이야.</button>
+        <button class="choice-btn" data-card="card3" data-correct="false">그냥 무시하자.</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="section4">
+    <div class="section-wrap">
+      <h2 class="section-number">☜</h2>
+      <p class="section-text">
+        나는 걷고 또 걷는다.<br>
+        어디선가 코골이 소리가 들린다.<br>
+        몇 걸음 더 떼자, 검은 손이 나와 호흡을 방해한다!
+      </p>
+      <div class="choice-group">
+        <button class="choice-btn" data-card="card4" data-correct="true">화학 물질 남용으로 인한 수면무호흡증이야.</button>
+        <button class="choice-btn" data-card="card4" data-correct="false">정말 귀신이다!</button>
+        <button class="choice-btn" data-card="card4" data-correct="false">강도다! 때려눕히자!</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="section5">
+    <div class="section-wrap">
+      <h2 class="section-number">!</h2>
+      <p class="section-text">
+        복도 저 끝에 문이 있다. 달려가려던 순간,<br>
+        다리에 벌레들이 기어다니는 느낌이 든다.<br>
+        ...귀신들이 잡고 있는 건 아닐까?
+      </p>
+      <div class="choice-group">
+        <button class="choice-btn" data-card="card5" data-correct="false">무서워.</button>
+        <button class="choice-btn" data-card="card5" data-correct="false">벌레를 찾아 다리를 긁는다.</button>
+        <button class="choice-btn" data-card="card5" data-correct="true">밤에 심해지는 하지불안증후군이야.</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="ending" id="ending">
+    <div class="section-wrap">
+      <a href="./ending.html" class="ending-link" id="endingLink">>>ENDING<<</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>THE ROOM 2026</p>
+  </footer>
+
+  <script>
+    document.documentElement.style.cursor = "none";
+    document.body.style.cursor = "none";
+
+    var cursor = document.getElementById("custom-cursor");
+
+    if (cursor) {
+      document.addEventListener("mousemove", function (e) {
+        cursor.style.left = e.clientX + "px";
+        cursor.style.top = e.clientY + "px";
+      });
+    }
+
+    var choiceButtons = document.querySelectorAll(".choice-btn");
+
+    function checkEnding() {
+      var clearedCards = document.querySelectorAll(".number-card.cleared");
+      var endingLink = document.getElementById("endingLink");
+
+      if (clearedCards.length === 5 && endingLink) {
+        endingLink.classList.add("unlocked");
+      }
+    }
+
+    for (var i = 0; i < choiceButtons.length; i++) {
+      choiceButtons[i].addEventListener("click", function () {
+        var cardId = this.getAttribute("data-card");
+        var isCorrect = this.getAttribute("data-correct") === "true";
+        var card = document.getElementById(cardId);
+
+        if (isCorrect) {
+          this.classList.remove("wrong");
+          this.classList.add("correct");
+          if (card) {
+            card.classList.add("cleared");
+          }
+          checkEnding();
+        } else {
+          this.classList.remove("correct");
+          this.classList.add("wrong");
+        }
+      });
+    }
+  </script>
+</body>
+</html>
